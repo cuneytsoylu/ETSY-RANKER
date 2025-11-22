@@ -17,8 +17,7 @@ import {
   Sparkles,
   Camera,
   List,
-  ScanEye,
-  ArrowRight
+  ScanEye
 } from 'lucide-react';
 import { 
   AreaChart, 
@@ -218,7 +217,7 @@ const MetricCard = ({ title, value, subtext, icon: Icon, colorClass = "text-slat
   title: string;
   value: string | number;
   subtext?: string;
-  icon: React.ComponentType<{ size?: number }>;
+  icon: React.ComponentType<any>;
   colorClass?: string;
 }) => (
   <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
