@@ -1,9 +1,90 @@
-# EtsyRanker AI - Keyword Research & SEO Tool
+# EtsyRanker AI - Keyword Research & SEO Tool v2.1.0
 
-A fully functional Etsy keyword research and SEO analysis tool built with React, Tailwind CSS, and Google Gemini AI.
+A comprehensive Etsy keyword research and SEO analysis tool built with React, Tailwind CSS, and Google Gemini AI.
 
-## Features
+## 🚀 Installation & Setup Guide
 
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/yourusername/etsy-keyword-research-tool.git
+cd etsy-keyword-research-tool
+```
+
+### Step 2: Install Dependencies
+
+```bash
+npm install
+```
+
+Bu komut tüm gerekli paketleri (`react`, `tailwindcss`, `recharts`, vb.) yükleyecektir.
+
+### Step 3: Get Your Google Gemini API Key
+
+1. [Google AI Studio](https://makersuite.google.com/app/apikey) veya [Google AI Studio](https://aistudio.google.com/app/apikey) adresine gidin
+2. Google hesabınızla giriş yapın
+3. "Create API Key" butonuna tıklayın
+4. API key'inizi kopyalayın (bir daha gösterilmeyecek, saklayın!)
+
+### Step 4: Create Environment File
+
+```bash
+# .env.example dosyasını .env olarak kopyalayın
+cp .env.example .env
+```
+
+### Step 5: Add Your API Key
+
+`.env` dosyasını bir metin editörü ile açın ve API key'inizi ekleyin:
+
+```env
+VITE_GOOGLE_GENAI_API_KEY=paste_your_api_key_here
+```
+
+**Örnek:**
+```env
+VITE_GOOGLE_GENAI_API_KEY=AIzaSyBxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+### Step 6: Run the Application
+
+```bash
+npm run dev
+```
+
+Tarayıcınızda `http://localhost:5173` adresine gidin (veya terminalde gösterilen adres).
+
+### Step 7: Build for Production (Optional)
+
+Production build oluşturmak için:
+
+```bash
+npm run build
+```
+
+Build dosyaları `dist/` klasörüne oluşturulacaktır.
+
+## 🔐 Security & Environment Variables
+
+**⚠️ ÖNEMLİ GÜVENLİK NOTLARI:**
+
+1. **`.env` dosyasını ASLA commit etmeyin** - Bu dosya zaten `.gitignore`'da
+2. **API key'inizi kimseyle paylaşmayın** - Sadece sizde kalmalı
+3. **`.env.example` dosyası template olarak kullanılır** - Gerçek API key içermez
+4. Eğer API key'iniz sızdırıldıysa, hemen [Google AI Studio](https://makersuite.google.com/app/apikey)'dan yeni bir key oluşturun ve eskisini silin
+
+## 📋 Prerequisites Checklist
+
+Projeyi çalıştırmadan önce:
+
+- [ ] Node.js 18+ yüklü (`node --version` ile kontrol edin)
+- [ ] npm yüklü (`npm --version` ile kontrol edin)
+- [ ] Google Gemini API key'iniz var
+- [ ] `.env` dosyası oluşturuldu ve API key eklendi
+
+## 🚀 Features
+
+### Core Features
 - **Evidence-Based Analysis**: All metrics are derived from actual Etsy search results using Google Search grounding
 - **AI-Powered Insights**: Leverages Google Gemini 2.5 Flash with Google Search tool for intelligent analysis
 - **Comprehensive Metrics**: Get SEO scores, search volumes, competition levels, and trend data
@@ -12,6 +93,21 @@ A fully functional Etsy keyword research and SEO analysis tool built with React,
 - **Trend Visualization**: Interactive charts showing keyword seasonality
 - **Related Keywords**: Discover long-tail keywords with detailed metrics (Volume, CPC, CTR, Competition)
 - **Data Source Transparency**: See the actual Etsy URLs used for analysis
+
+### v2.0.0 New Features
+- **📊 Data Storage & History**: Save all analyses to localStorage, view history, manage saved items
+- **📥 Export Functionality**: Export results as PDF and CSV files
+- **⚖️ Comparison Tool**: Compare up to 5 keywords or products side-by-side
+- **📦 Bulk Analysis**: Analyze multiple keywords at once from CSV import
+- **💰 Price Analysis**: Detailed price range analysis, distribution, and competitive pricing suggestions
+- **📝 Template System**: Pre-built description templates for different product categories
+- **📈 Performance Tracking**: Track keyword performance over time
+- **🏷️ Notes & Tagging**: Add notes and tags to analyses, search and filter
+- **⚡ Quick Actions**: One-click Etsy search, bulk copy, quick share
+- **🔍 Advanced Filtering**: Filter by score, category, date, tags
+- **📊 Dashboard**: Overview statistics, most analyzed keywords, recent activity
+- **🌙 Dark Mode**: Full dark mode support with theme toggle
+- **⌨️ Keyboard Shortcuts**: Power user shortcuts (Ctrl+S to save, Ctrl+D for dark mode, etc.)
 
 ## Tech Stack
 
@@ -22,30 +118,26 @@ A fully functional Etsy keyword research and SEO analysis tool built with React,
 - **Lucide React** for icons
 - **Vite** for build tooling
 
-## Setup
+## 🐛 Troubleshooting
 
-1. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+### API Key Hatası
+Eğer "API key is required" hatası alıyorsanız:
+- `.env` dosyasının proje kök dizininde olduğundan emin olun
+- Dosya adının tam olarak `.env` olduğundan emin olun (`.env.txt` değil!)
+- API key'in başında/sonunda boşluk olmamalı
+- Development server'ı yeniden başlatın (`Ctrl+C` sonra `npm run dev`)
 
-2. **Set up environment variables:**
-   - Copy `.env.example` to `.env`
-   - Get your Google Gemini API key from [Google AI Studio](https://aistudio.google.com/app/apikey)
-   - Add your API key to `.env`:
-     ```
-     VITE_GOOGLE_GENAI_API_KEY=your_api_key_here
-     ```
+### Port Zaten Kullanılıyor
+Eğer port 5173 kullanılıyorsa:
+- Vite otomatik olarak bir sonraki port'u kullanacaktır
+- Veya `npm run dev -- --port 3000` ile farklı bir port belirtebilirsiniz
 
-3. **Run the development server:**
-   ```bash
-   npm run dev
-   ```
-
-4. **Build for production:**
-   ```bash
-   npm run build
-   ```
+### Dependencies Hatası
+```bash
+# node_modules'ı silip yeniden yükleyin
+rm -rf node_modules package-lock.json
+npm install
+```
 
 ## How It Works
 
